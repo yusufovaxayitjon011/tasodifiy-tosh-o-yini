@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tasodifiy tosh o'yini</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+      }
+
+      h1 {
+        margin-top: 20px;
+      }
+
+      .players {
+        margin: 20px;
+      }
+
+      input {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 6px;
+        border: none;
+      }
+
+      .dice-container {
+        margin-top: 40px;
+      }
+
+      .dice {
+        font-size: 90px;
+        margin: 20px;
+        transition: transform 0.5s;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        margin: 10px;
+        cursor: pointer;
+      }
+
+      .play-btn {
+        background: #00c853;
+        color: white;
+      }
+
+      .reset-btn {
+        background: #ff5252;
+        color: white;
+      }
+
+      .result {
+        font-size: 24px;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      .score {
+        margin-top: 20px;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dice Game</h1>
+
+    <div class="players">
+      <input type="text" id="player1" placeholder="1-o‘yinchi ismi" />
+      <input type="text" id="player2" placeholder="2-o‘yinchi ismi" />
+    </div>
+
+    <div class="dice-container">
+      <span class="dice" id="dice1">🎲</span>
+      <span class="dice" id="dice2">🎲</span>
+    </div>
+
+    <button class="play-btn" onclick="rollDice()">🎲 O‘ynash</button>
+    <button class="reset-btn" onclick="resetGame()">🔄 Reset</button>
+
+    <div class="result" id="result">Boshlash uchun o‘ynashni bosing</div>
+
+    <div class="score" id="score">Hisob: 0 - 0</div>
+
+    <script>
+      let score1 = 0,
+        score2 = 0;
+      function rollDice() {
+        let random1 = Math.floor(Math.random() * 6) + 1,
+          random2 = Math.floor(Math.random() * 6) + 1;
+        let player1 = document.querySelector("#player1").value,
+          player2 = document.querySelector("#player2").value;
+        winner = "";
+        if (random1 > random2) {
+          winner = player1 + " g'olib ";
+          score1++;
+        } else if (random2 > random1) {
+          winner = player2 + " g'olib ";
+          score2++;
+        } else {
+          winner = "Durrang";
+        }
+        document.querySelector(".result").innerHTML = winner;
+        document.getElementsByClassName("score")[0].innerHTML =
+          `Hisob: ${score1} - ${score2}`;
+        changeDice(random1, random2);
+      }
+      function changeDice(r1, r2) {
+        let diceArr = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        document.querySelector("#dice1").innerHTML = diceArr[r1 - 1];
+        document.querySelector("#dice2").innerHTML = diceArr[r2 - 1];
+      }
+
+      function resetGame() {
+        document.querySelector("#player1").value = " ";
+        document.querySelector("#player2").value = " ";
+        document.querySelector("#dice1").innerHTML = "🎲";
+        document.querySelector("#dice2").innerHTML = "🎲";
+        document.querySelector("#result").innerHTML =
+          "Boshlash uchun o‘ynashni bosing";
+        document.querySelector("#score").innerHTML = "Hisob: 0 - 0";
+        score1 = 0;
+        score2 = 0;
+      }
+    </script>
+  </body>
+</html>
